@@ -162,7 +162,7 @@ const lfo = (f, depth, target) => { const o = ctx.createOscillator(), g = ctx.cr
 
 const SOUNDS = {
   rain: { name: 'مطر', ic: '🌧️', file: 'audio/rain.mp3', build(out) { const n = noise('pink'), hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700; n.connect(hp).connect(out); return [n] } },
-  ocean: { name: 'بحر', ic: '🌊', file: 'audio/ocean.mp3', build(out) { const n = noise('brown'), lp = ctx.createBiquadFilter(), g = ctx.createGain(); lp.type = 'lowpass'; lp.frequency.value = 600; g.gain.value = .55; const o = lfo(.1, .45, g.gain); n.connect(lp).connect(g).connect(out); return [n, o] } },
+  ocean: { name: 'بحر', ic: '🌊', file: 'audio/IMG_6182.mp3', build(out) { const n = noise('brown'), lp = ctx.createBiquadFilter(), g = ctx.createGain(); lp.type = 'lowpass'; lp.frequency.value = 600; g.gain.value = .55; const o = lfo(.1, .45, g.gain); n.connect(lp).connect(g).connect(out); return [n, o] } },
   wind: { name: 'رياح + مطر', ic: '🍃', file: 'audio/wind.mp3', build(out) { const n = noise('pink'), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = .8; const o = lfo(.07, 300, bp.frequency); n.connect(bp).connect(out); return [n, o] } },
   fire: { name: 'نار هادئة', ic: '🔥', file: 'audio/fire.mp3', build(out) {
     const n = noise('brown'), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 400; n.connect(lp).connect(out);
